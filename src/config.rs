@@ -64,6 +64,7 @@ struct RawSettings {
     discover_apps: bool,
     hidden_apps: Vec<String>,
     update_keywords: bool,
+    all_screens: bool,
 }
 
 impl Default for RawSettings {
@@ -87,6 +88,7 @@ impl Default for RawSettings {
             discover_apps: true,
             hidden_apps: Vec::new(),
             update_keywords: true,
+            all_screens: false,
         }
     }
 }
@@ -115,6 +117,8 @@ pub struct Settings {
     pub hidden_apps: Vec<String>,
     /// fix keywords.json entries whose app was reinstalled under a new ID
     pub update_keywords: bool,
+    /// cover every monitor (the keyboard stays on the main one)
+    pub all_screens: bool,
 }
 
 impl Default for Settings {
@@ -143,11 +147,12 @@ fn convert(r: RawSettings) -> Settings {
         discover_apps: r.discover_apps,
         hidden_apps: r.hidden_apps.into_iter().map(|h| h.trim().to_lowercase()).filter(|h| !h.is_empty()).collect(),
         update_keywords: r.update_keywords,
+        all_screens: r.all_screens,
     }
 }
 
 const DEFAULT_SETTINGS: &str = r##"{
-  "_help": "Changes apply as soon as you save. Colours are #RRGGBB. layout: auto, iso (European) or ansi (US). font: an installed font name or a path to a .ttf/.otf/.ttc file (relative paths use this folder). winKeyShowsDesktop: true = pressing the Windows key on its own shows the desktop (press again to get your windows back) instead of opening Start; Start still opens with Ctrl+Esc or a click. discoverApps: suggest installed apps while you type; the list in apps.json updates by itself when apps are installed or removed. hiddenApps: app names never suggested, * matches anything (e.g. \"Uninstall*\"). updateKeywords: fix keywords.json entries when their app is reinstalled under a new ID.",
+  "_help": "Changes apply as soon as you save. Colours are #RRGGBB. layout: auto, iso (European) or ansi (US). font: an installed font name or a path to a .ttf/.otf/.ttc file (relative paths use this folder). winKeyShowsDesktop: true = pressing the Windows key on its own shows the desktop (press again to get your windows back) instead of opening Start; Start still opens with Ctrl+Esc or a click. discoverApps: suggest installed apps while you type; the list in apps.json updates by itself when apps are installed or removed. hiddenApps: app names never suggested, * matches anything (e.g. \"Uninstall*\"). updateKeywords: fix keywords.json entries when their app is reinstalled under a new ID. allScreens: false = only the main screen gets this wallpaper, other screens keep their picture; true = all screens get the background, the keyboard stays on the main screen.",
   "keyColor": "#EDEDF2",
   "keywordColor": "#66D999",
   "outlineColor": "#FFFFFF",
@@ -165,7 +170,8 @@ const DEFAULT_SETTINGS: &str = r##"{
   "winKeyShowsDesktop": false,
   "discoverApps": true,
   "hiddenApps": [],
-  "updateKeywords": true
+  "updateKeywords": true,
+  "allScreens": false
 }
 "##;
 
